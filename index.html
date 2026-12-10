@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>倒霉转运炼金术 · 高情商回答生成器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">✦ 语言炼金术 · Reframing Studio</span>
+        <div class="hero-actions">
+          <button id="favoritesToggleBtn" class="icon-btn" type="button" title="我的幸运口袋">
+            <span>📜 幸运口袋</span>
+            <span id="favCount" class="count-pill">0</span>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" title="AI 增强设置（可选）">
+            <span>⚙️ AI 增强</span>
+          </button>
+        </div>
+      </div>
+      <h1>把倒霉事，翻译成生活的伏笔</h1>
+      <p class="subtitle">
+        不是强颜欢笑的鸡汤，而是从<strong>哲学视角</strong>夺回叙事主权，用<strong>文学意象</strong>把狼狈点石成金。
+      </p>
+    </header>
+
+    <main class="main-content">
+      <!-- 输入区 -->
+      <section class="input-card" aria-label="输入倒霉事件">
+        <div class="input-header">
+          <label for="unluckyInput" class="input-label">刚刚发生了什么倒霉事？</label>
+          <span class="input-tip">支持任何日常小意外 · 越具体越好玩</span>
+        </div>
+
+        <div class="textarea-wrap">
+          <textarea
+            id="unluckyInput"
+            rows="3"
+            placeholder="例如：刚买的生日蛋糕不小心洒在地上了……"
+          ></textarea>
+          <button id="clearInputBtn" class="clear-btn" type="button" title="清空输入" hidden>✕</button>
+        </div>
+
+        <div class="presets-row">
+          <span class="presets-label">试试这些：</span>
+          <div class="preset-chips" id="presetChips">
+            <button type="button" class="chip" data-text="蛋糕洒在地上了">🍰 蛋糕洒在地上了</button>
+            <button type="button" class="chip" data-text="刚洗完车就下起了大雨">🌧️ 刚洗完车就下雨</button>
+            <button type="button" class="chip" data-text="熬夜写的PPT没保存电脑蓝屏了">💻 PPT没保存蓝屏了</button>
+            <button type="button" class="chip" data-text="差一秒没赶上地铁">🚇 差一秒没赶上地铁</button>
+            <button type="button" class="chip" data-text="手机摔在地上屏幕碎了">📱 手机屏幕摔碎了</button>
+            <button type="button" class="chip" data-text="新买的白鞋子踩进了泥坑">👟 白鞋踩进泥坑</button>
+          </div>
+        </div>
+
+        <div class="style-filter-row">
+          <span class="presets-label">炼金滤镜：</span>
+          <div class="filter-pills" id="stylePills">
+            <button type="button" class="pill active" data-style="all">✨ 四维全生成</button>
+            <button type="button" class="pill" data-style="fairy">🌿 万物有灵</button>
+            <button type="button" class="pill" data-style="sushi">🎋 东坡旷达</button>
+            <button type="button" class="pill" data-style="destiny">🔮 宇宙伏笔</button>
+            <button type="button" class="pill" data-style="absurd">🕶️ 荒诞幽默</button>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button id="generateBtn" class="primary-btn" type="button">
+            <span class="btn-text">✦ 点石成金</span>
+          </button>
+          <span id="modeIndicator" class="mode-indicator">当前引擎：本地哲学意象库</span>
+        </div>
+      </section>
+
+      <!-- 结果区 -->
+      <section id="resultsSection" class="results-section" aria-live="polite" hidden>
+        <div class="results-header">
+          <div>
+            <h2 class="results-title">炼金转化结果</h2>
+            <p id="resultsContext" class="results-context"></p>
+          </div>
+          <button id="shuffleBtn" class="secondary-btn" type="button">↻ 换一批意象</button>
+        </div>
+
+        <div id="cardsGrid" class="cards-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>✦ 避坑原则：拒绝空洞的“没关系 / 都会过去的”，每一句都尝试与你的具体遭遇产生意象共振。</p>
+    </footer>
+  </div>
+
+  <!-- 幸运口袋抽屉 -->
+  <aside id="favoritesDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>📜 我的幸运口袋</h3>
+        <button id="closeDrawerBtn" class="icon-btn" type="button">关闭</button>
+      </div>
+      <div id="favoritesList" class="favorites-list"></div>
+    </div>
+  </aside>
+
+  <!-- AI 设置弹窗 -->
+  <div id="settingsModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">⚙️ 接入大模型 API（可选）</h3>
+        <button id="closeModalBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <p class="modal-desc">
+        默认使用内置的<strong>本地哲学意象引擎</strong>（无需联网与密钥即可使用）。<br />
+        如果你想让任何冷门、奇葩的倒霉事都能获得极度定制化的文学级回答，可填入任意 OpenAI 兼容接口（密钥仅保存在你的浏览器本地）。
+      </p>
+      <div class="form-group">
+        <label for="apiBaseUrl">API Base URL</label>
+        <input id="apiBaseUrl" type="url" placeholder="https://api.openai.com/v1" />
+      </div>
+      <div class="form-group">
+        <label for="apiKey">API Key</label>
+        <input id="apiKey" type="password" placeholder="sk-..." />
+      </div>
+      <div class="form-group">
+        <label for="apiModel">模型名称</label>
+        <input id="apiModel" type="text" placeholder="gpt-4o-mini / deepseek-chat 等" />
+      </div>
+      <div class="modal-actions">
+        <button id="clearApiBtn" class="secondary-btn" type="button">恢复本地引擎</button>
+        <button id="saveApiBtn" class="primary-btn" type="button">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 隐藏 Canvas 用于生成分享图 -->
+  <canvas id="shareCanvas" width="900" height="560" hidden></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
